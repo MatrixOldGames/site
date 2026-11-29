@@ -31,7 +31,8 @@ window.MOG = {
     { nome: "Dan Carvalho" },
     { nome: "Davi Damasceno Vieira Rosa" },
     { nome: "Gilvan Nunes da Mota" },
-    { nome: "Gustavo de Abreu Pinheiro" },
+    { nome: "Gustavo de Abreu Pinheiro" }
+    { nome: "Jorge Antonio Moreira Pereira" },
     { nome: "Marcelo Pereira da Silva" },
     { nome: "Pablo Rodrigues Machado" },
 	{ nome: "Oscar Fabiano Gerhardt Lotti" },
