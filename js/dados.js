@@ -26,16 +26,13 @@ window.MOG = {
   // apoiadores: aparecem na página "Apoiadores". "nota" é opcional (canal, grupo, apelido)
   apoiadores: [
     { nome: "Adriano Andrade dos Santos" },
-    { nome: "Alexandre Cristiano Gonçalves" },
     { nome: "André Oliveira da Cruz" },
     { nome: "Dan Carvalho" },
     { nome: "Davi Damasceno Vieira Rosa" },
     { nome: "Gilvan Nunes da Mota" },
-    { nome: "Gustavo de Abreu Pinheiro" }
-    { nome: "Jorge Antonio Moreira Pereira" },
+    { nome: "Gustavo de Abreu Pinheiro" },
     { nome: "Marcelo Pereira da Silva" },
     { nome: "Pablo Rodrigues Machado" },
-	{ nome: "Oscar Fabiano Gerhardt Lotti" },
     { nome: "Romulo Gonçalves da Silva Andrade" },
     { nome: "Ricardo Ravi", nota: "Dreamcast Nostalgia" },
     { nome: "Thiago Usley Silva de Oliveira" },
@@ -643,7 +640,7 @@ window.MOG = {
       guia: { nome: "guia de patches do ConsoleMods", url: "https://consolemods.org/wiki/Dreamcast:Applying_ROM_Patches" },
       compativel: "Dreamcast com GDEMU, MODE ou USB-GDROM, e emuladores como Flycast e Redream.",
       discos: [
-        { nome: "Disco 1", versao: "", etapas: { menus: "ok", dialogos: "andamento", testes: "pendente" }, download: "", espelho: "" },
+        { nome: "Disco 1", versao: "", etapas: { menus: "andamento", dialogos: "pendente", testes: "pendente" }, download: "", espelho: "" },
         { nome: "Disco 2", versao: "", etapas: { menus: "pendente", dialogos: "pendente", testes: "pendente" }, download: "", espelho: "" }
       ],
       prints: [],
