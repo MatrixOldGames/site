@@ -219,7 +219,11 @@
     document.addEventListener("click", function (ev) {
       var a = ev.target.closest("a[data-baixar]"); if (!a || typeof dlg.showModal !== "function") return;
       ev.preventDefault();
-      var d = J.discos[+a.getAttribute("data-baixar")];
+      var ref = a.getAttribute("data-baixar").split(":"), d = J.discos[+ref[0]];
+      if (ref[1] && d.variantes) {
+        var v = d.variantes.filter(function (x) { return x.id === ref[1]; })[0];
+        if (v) d = { nome: d.nome + " · " + v.rotulo, versao: v.versao, download: v.download, espelho: v.espelho || "" };
+      }
       dlg.innerHTML =
         '<form method="dialog" class="doacao-fechar"><button aria-label="Fechar">✕</button></form>' +
         '<div class="stack" style="gap:.4rem"><span class="eyebrow">' + esc(J.titulo) + " · " + esc(d.nome) + " · v" + esc(d.versao) + "</span>" +
@@ -240,9 +244,10 @@
   /* ---------- destaque da home ---------- */
   function numerosJornada(j, n) {
     if (!j.jornada || !j.jornada.numeros) return "";
-    var lista = j.jornada.numeros.slice(0, n), cols = lista.length % 4 === 0 ? 4 : lista.length % 5 === 0 && lista.length > 5 ? 5 : 3;
-    return '<div class="numeros" style="--cols:' + cols + '">' + lista.map(function (x) {
-      return '<div class="numero"><strong>' + esc(x[0]) + "</strong><span>" + esc(x[1]) + "</span></div>";
+    var lista = j.jornada.numeros.slice(0, n), cols = lista.length % 4 === 0 ? 4 : lista.length % 5 === 0 && lista.length > 5 ? 5 : lista.length % 3 === 0 ? 3 : lista.length % 4 === 1 && lista.length > 4 ? 4 : 3;
+    var sobra = lista.length > cols && lista.length % cols === 1; // um quadro sozinho na última linha ocupa a linha inteira
+    return '<div class="numeros" style="--cols:' + cols + '">' + lista.map(function (x, i) {
+      return '<div class="numero' + (sobra && i === lista.length - 1 ? " numero--largo" : "") + '"><strong>' + esc(x[0]) + "</strong><span>" + esc(x[1]) + "</span></div>";
     }).join("") + "</div>";
   }
   function cardJogo(t) {
@@ -345,7 +350,13 @@
 
     var dl = $("[data-downloads]");
     if (dl) dl.innerHTML = J.discos.map(function (d) {
-      var ok = estadoDisco(d) === "ok";
+      var ok = estadoDisco(d) === "ok", di = J.discos.indexOf(d);
+      if (ok && d.variantes && d.variantes.length) return d.variantes.map(function (v) {
+        return '<div class="download' + (v.id === "D" ? " download--rec" : "") + '"><div><strong>' + esc(d.nome) + " · " + esc(v.rotulo) + "</strong>" + (v.id === "D" ? ' <span class="p-var-rec">recomendada</span>' : "") +
+          "<br><small>" + esc(v.descricao) + " · v" + esc(v.versao) + "</small></div>" +
+          '<div class="dl-botoes">' + (v.patcher ? '<a class="btn' + (v.id === "D" ? "" : " btn--ghost") + '" href="patcher.html?jogo=' + encodeURIComponent(J.id) + "&amp;disco=" + (di + 1) + "&amp;versao=" + encodeURIComponent(v.id) + '">Aplicar o patch</a>' : "") +
+          '<a class="btn btn--ghost" href="' + esc(v.download) + '" target="_blank" rel="noopener" data-baixar="' + di + ":" + esc(v.id) + '">Baixar .dcp</a></div></div>';
+      }).join("");
       var aplicar = ok && d.patcher
         ? '<a class="btn" href="patcher.html?jogo=' + encodeURIComponent(J.id) + '&amp;disco=' + (J.discos.indexOf(d) + 1) + '">Aplicar o patch</a>' : "";
       var botao = ok && d.download

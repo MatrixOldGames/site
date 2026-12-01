@@ -26,21 +26,16 @@ window.MOG = {
   // apoiadores: aparecem na página "Apoiadores". "nota" é opcional (canal, grupo, apelido)
   apoiadores: [
     { nome: "Adriano Andrade dos Santos" },
-    { nome: "Alexandre Cristiano Gonçalves" },
     { nome: "André Oliveira da Cruz" },
-    { nome: "Bruno Vieira Cristo Baltazar" },
     { nome: "Dan Carvalho" },
     { nome: "Davi Damasceno Vieira Rosa" },
     { nome: "Gilvan Nunes da Mota" },
     { nome: "Gustavo de Abreu Pinheiro" },
-    { nome: "Jorge Antonio Moreira Pereira" },
     { nome: "Marcelo Pereira da Silva" },
     { nome: "Pablo Rodrigues Machado" },
-	{ nome: "Oscar Fabiano Gerhardt Lotti" },
     { nome: "Romulo Gonçalves da Silva Andrade" },
     { nome: "Ricardo Ravi", nota: "Dreamcast Nostalgia" },
     { nome: "Thiago Usley Silva de Oliveira" },
-    { nome: "Tiago Peres da Silva" },
     { nome: "Wellinton Martins Correia" },
     { nome: "Wesley G Holanda" },
     { nome: "William da Silva Sampaio" },
@@ -530,7 +525,7 @@ window.MOG = {
       capa: "assets/jogos/grandia2/grandia2-capa.jpg",
       destaque: true,    // aparece em destaque na página inicial (só um jogo por vez)
       dublado: true,     // tem dublagem em PT-BR (aparece no destaque e nos cards)
-      resumo: "Traduzido e dublado: a primeira tradução da Matrix Old Games com vozes em português. Toda a história, menus, itens e batalhas em PT-BR, e o jogo em widescreen.",
+      resumo: "Traduzido e dublado: a primeira tradução da Matrix Old Games com vozes em português, agora também em versão legendada com as vozes originais. Toda a história, menus, itens e batalhas em PT-BR, e o jogo em widescreen.",
       chamada: "",   // texto curto opcional para o card da página inicial
       base: { regiao: "USA (NTSC-U)", versao: "v1.001", formato: "GDI ou CUE/BIN (Redump), original e sem modificações", hash: "" },
       itch: "",
@@ -539,20 +534,21 @@ window.MOG = {
       compativel: "Dreamcast com GDEMU, MODE ou USB-GDROM, e emuladores como Flycast e Redream.",
       jornada: {
         titulo: "O caminho até aqui",
-        intro: "Em 15 dias, da primeira análise do disco ao teste final no Dreamcast, Ryudo, Elena e Millenia aprenderam a falar português. E não só nas legendas: pela primeira vez numa tradução da Matrix Old Games, o jogo inteiro ganhou vozes no nosso idioma. Cada cena da história, cada grito de batalha e cada golpe especial agora soam em PT-BR, e a aventura ainda passou a ocupar a tela inteira em widescreen.",
+        intro: "Em 15 dias, da primeira análise do disco ao teste final no Dreamcast, Ryudo, Elena e Millenia aprenderam a falar português. E não só nas legendas: pela primeira vez numa tradução da Matrix Old Games, o jogo inteiro ganhou vozes no nosso idioma. Agora são duas versões: a dublada, com cada cena, grito de batalha e golpe especial em PT-BR, e a legendada, para quem prefere as vozes originais. As duas em widescreen.",
         numeros: [
           ["230 mil", "palavras traduzidas"],
           ["254", "cenários com todas as falas, de Carbo ao Espaço Negro"],
           ["900+", "falas dubladas, com 27 vozes diferentes"],
-          ["6", "vídeos em CG com vozes em português"],
+          ["6", "vídeos em CG dublados e, na versão legendada, com legendas em português"],
           ["85", "gritos de golpes especiais dublados"],
           ["517", "itens, golpes, magias e habilidades com nome e descrição em português"],
           ["212", "inimigos e ataques traduzidos"],
           ["30+", "imagens recriadas: título, mapa-múndi, minigames, batalha, créditos e a tela final"],
           ["7.700", "imagens revisadas, uma a uma, em busca de texto"],
           ["288", "arquivos do jogo alterados"],
+          ["2", "versões: dublada (1.1D) e legendada (1.1L)"],
           ["16:9", "widescreen: logos, título, transições e telas pretas de ponta a ponta"],
-          ["15", "dias, da análise do disco à versão 1.0"]
+          ["15", "dias, da análise do disco à primeira versão"]
         ],
         nota: "",
         texto: [
@@ -580,33 +576,67 @@ window.MOG = {
         ]
       },
       observacoes: [
-        "Aplique sempre sobre a imagem ORIGINAL. Aplicar sobre uma imagem já modificada pode dar erro ou travar o jogo.",
+        "Duas versões: a 1.1D (dublada, recomendada) tem vozes e textos em português; a 1.1L (legendada) tem os textos em português e as vozes originais em inglês, com os vídeos em CG legendados. A versão aparece no canto da tela de título.",
+        "Aplique sempre sobre a imagem ORIGINAL. Aplicar sobre uma imagem já modificada (inclusive com a outra versão deste patch) pode dar erro ou travar o jogo.",
         "Nomes próprios ficaram em inglês, como no original (Ryudo, Elena, Millenia, Granas, Valmar, Geohound, Granacliffs, Skyway...). Lugares, itens, golpes e magias foram traduzidos.",
         "Algumas siglas de status ficaram em inglês (HP, MP, SP, ATK, DEF, MOV...), assim como o COM da barra de IP.",
-        "A canção da Elena, os rosnados de monstros, os sons sem idioma e o vídeo CG04 (só gritos) mantêm o áudio original.",
+        "Na versão dublada, a canção da Elena, os rosnados de monstros, os sons sem idioma e o vídeo CG04 (só gritos) mantêm o áudio original.",
         "Os créditos finais do jogo ficam em inglês.",
         "Widescreen: no Flycast, ative a opção Widescreen do emulador. No Dreamcast, o jogo continua em 4:3 normalmente. Numa cena do começo do jogo, o céu pintado de fundo é uma imagem 4:3, e em 16:9 as laterais repetem a própria pintura.",
         "A tela \"Produced by or under license from SEGA\" é do console e fica em inglês em todas as versões oficiais.",
         "As vozes em português foram criadas para este projeto."
       ],
       discos: [
-        // patcher online: só a versão mais recente (bloco gerado a partir do resumo.json do mog_gerar_patch.py)
+        // patcher online: só a versão mais recente. Com "variantes", o patcher deixa escolher (D = dublada, padrão; L = legendada).
+        // "download" e "patcher" do próprio disco apontam para a versão padrão (dublada).
         {
-          nome: "GD-ROM", versao: "1.0",
+          nome: "GD-ROM", versao: "1.1",
           etapas: { menus: "ok", dialogos: "ok", testes: "ok" },
-          download: "https://github.com/MatrixOldGames/traducoes/releases/download/grandia2_v1.0/GRANDIA2_PTBR_1.0.dcp",
+          download: "https://github.com/MatrixOldGames/traducoes/releases/download/grandia2_v1.1/GRANDIA2_PTBR_1.1D.dcp",
           espelho: "",
           patcher: {
-            pasta: "Grandia II PT-BR",
+            pasta: "Grandia II PT-BR (Dublado)",
             gdi: "5\n1 0 4 2352 track01.bin 0\n2 756 0 2352 track02.raw 0\n3 45000 4 2352 track03.bin 0\n4 50043 0 2352 track04.raw 0\n5 50644 4 2352 track05.bin 0\n",
             faixas: [
-              { nome: "track01.bin", tamanho: 1425312, md5: "cf71233b825358b1a7f4037aee98987c", patch: "patches/grandia2/disco1-v1.0/track01.xdelta", tamanhoFinal: 1425312 },
+              { nome: "track01.bin", tamanho: 1425312, md5: "cf71233b825358b1a7f4037aee98987c", patch: "patches/grandia2/disco1-v1.1D/track01.xdelta", tamanhoFinal: 1425312 },
               { nome: "track02.raw", tamanho: 1237152 },
-              { nome: "track03.bin", tamanho: 11456592, patch: "patches/grandia2/disco1-v1.0/track03.xdelta", tamanhoFinal: 11508336 },
+              { nome: "track03.bin", tamanho: 11456592, patch: "patches/grandia2/disco1-v1.1D/track03.xdelta", tamanhoFinal: 11508336 },
               { nome: "track04.raw", tamanho: 1060752 },
-              { nome: "track05.bin", tamanho: 1172537856, patch: ["patches/grandia2/disco1-v1.0/track05.xdelta.parte1", "patches/grandia2/disco1-v1.0/track05.xdelta.parte2", "patches/grandia2/disco1-v1.0/track05.xdelta.parte3", "patches/grandia2/disco1-v1.0/track05.xdelta.parte4", "patches/grandia2/disco1-v1.0/track05.xdelta.parte5", "patches/grandia2/disco1-v1.0/track05.xdelta.parte6"], tamanhoFinal: 1172486112 }
+              { nome: "track05.bin", tamanho: 1172537856, patch: ["patches/grandia2/disco1-v1.1D/track05.xdelta.parte1", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte2", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte3", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte4", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte5", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte6"], tamanhoFinal: 1172486112 }
             ]
-          }
+          },
+          variantes: [
+            {
+              id: "D", rotulo: "Dublada", descricao: "vozes e legendas em português", versao: "1.1D",
+              download: "https://github.com/MatrixOldGames/traducoes/releases/download/grandia2_v1.1/GRANDIA2_PTBR_1.1D.dcp",
+              patcher: {
+                pasta: "Grandia II PT-BR (Dublado)",
+                gdi: "5\n1 0 4 2352 track01.bin 0\n2 756 0 2352 track02.raw 0\n3 45000 4 2352 track03.bin 0\n4 50043 0 2352 track04.raw 0\n5 50644 4 2352 track05.bin 0\n",
+                faixas: [
+                  { nome: "track01.bin", tamanho: 1425312, md5: "cf71233b825358b1a7f4037aee98987c", patch: "patches/grandia2/disco1-v1.1D/track01.xdelta", tamanhoFinal: 1425312 },
+                  { nome: "track02.raw", tamanho: 1237152 },
+                  { nome: "track03.bin", tamanho: 11456592, patch: "patches/grandia2/disco1-v1.1D/track03.xdelta", tamanhoFinal: 11508336 },
+                  { nome: "track04.raw", tamanho: 1060752 },
+                  { nome: "track05.bin", tamanho: 1172537856, patch: ["patches/grandia2/disco1-v1.1D/track05.xdelta.parte1", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte2", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte3", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte4", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte5", "patches/grandia2/disco1-v1.1D/track05.xdelta.parte6"], tamanhoFinal: 1172486112 }
+                ]
+              }
+            },
+            {
+              id: "L", rotulo: "Legendada", descricao: "textos em português, vozes originais em inglês", versao: "1.1L",
+              download: "https://github.com/MatrixOldGames/traducoes/releases/download/grandia2_v1.1/GRANDIA2_PTBR_1.1L.dcp",
+              patcher: {
+                pasta: "Grandia II PT-BR (Legendado)",
+                gdi: "5\n1 0 4 2352 track01.bin 0\n2 756 0 2352 track02.raw 0\n3 45000 4 2352 track03.bin 0\n4 50043 0 2352 track04.raw 0\n5 50644 4 2352 track05.bin 0\n",
+                faixas: [
+                  { nome: "track01.bin", tamanho: 1425312, md5: "cf71233b825358b1a7f4037aee98987c", patch: "patches/grandia2/disco1-v1.1L/track01.xdelta", tamanhoFinal: 1425312 },
+                  { nome: "track02.raw", tamanho: 1237152 },
+                  { nome: "track03.bin", tamanho: 11456592, patch: "patches/grandia2/disco1-v1.1L/track03.xdelta", tamanhoFinal: 11508336 },
+                  { nome: "track04.raw", tamanho: 1060752 },
+                  { nome: "track05.bin", tamanho: 1172537856, patch: ["patches/grandia2/disco1-v1.1L/track05.xdelta.parte1", "patches/grandia2/disco1-v1.1L/track05.xdelta.parte2", "patches/grandia2/disco1-v1.1L/track05.xdelta.parte3", "patches/grandia2/disco1-v1.1L/track05.xdelta.parte4", "patches/grandia2/disco1-v1.1L/track05.xdelta.parte5", "patches/grandia2/disco1-v1.1L/track05.xdelta.parte6", "patches/grandia2/disco1-v1.1L/track05.xdelta.parte7"], tamanhoFinal: 1172486112 }
+                ]
+              }
+            }
+          ]
         }
       ],
       prints: [
@@ -620,6 +650,12 @@ window.MOG = {
         { antes: "assets/jogos/grandia2/grandia2-08-en.jpg", depois: "assets/jogos/grandia2/grandia2-08-pt.jpg", mini: "assets/jogos/grandia2/grandia2-08-mini.jpg", legenda: "Resultado da batalha" }
       ],
       changelog: [
+        { versao: "1.1D / 1.1L", data: "01/12/2026", notas: [
+          "Nova versão legendada (1.1L): todo o texto em português com as vozes originais em inglês, e os 6 vídeos em CG com fala legendados em português",
+          "A versão dublada passa a se chamar 1.1D. No site, o patcher deixa escolher entre as duas, com a dublada marcada por padrão",
+          "Correção na dublada: a fala \"É bom ter trabalho, né?\", no começo do jogo, agora é dita pelo Ryudo (antes saía com a voz do Skye)",
+          "A versão (Ver. 1.1D ou Ver. 1.1L) aparece no canto da tela de título"
+        ] },
         { versao: "1.0", data: "20/11/2026", notas: [
           "Primeira versão: todas as falas da história, NPCs, lojas, placas, menus, itens, golpes, magias, habilidades e batalha em português",
           "Dublagem completa em PT-BR: cenas da história, falas e gritos de batalha e os vídeos em CG com fala, com 27 vozes",
@@ -645,7 +681,7 @@ window.MOG = {
       guia: { nome: "guia de patches do ConsoleMods", url: "https://consolemods.org/wiki/Dreamcast:Applying_ROM_Patches" },
       compativel: "Dreamcast com GDEMU, MODE ou USB-GDROM, e emuladores como Flycast e Redream.",
       discos: [
-        { nome: "Disco 1", versao: "", etapas: { menus: "ok", dialogos: "andamento", testes: "pendente" }, download: "", espelho: "" },
+        { nome: "Disco 1", versao: "", etapas: { menus: "andamento", dialogos: "pendente", testes: "pendente" }, download: "", espelho: "" },
         { nome: "Disco 2", versao: "", etapas: { menus: "pendente", dialogos: "pendente", testes: "pendente" }, download: "", espelho: "" }
       ],
       prints: [],

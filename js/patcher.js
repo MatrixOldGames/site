@@ -30,13 +30,48 @@
     if (bate && !sel.dataset.ok) { sel.value = String(i); sel.dataset.ok = "1"; }
   });
 
-  var estado = { arquivos: null, faixas: null, patches: null, ocupado: false };
+  var estado = { arquivos: null, faixas: null, patches: null, ocupado: false, lista: null };
   function atual() { return opcoes[+sel.value]; }
+
+  /* ---------- versões do disco (D = dublada, L = legendada) ----------
+     Disco com "variantes" no dados.js: a pessoa escolhe; a dublada vem marcada por padrão.
+     Disco sem "variantes": uma versão só, mostrada como texto fixo. */
+  var boxVar = $("[data-p-variantes]"), varEscolhida = {};
+  function variantesDe(o) {
+    if (o.disco.variantes && o.disco.variantes.length) return o.disco.variantes;
+    return [{ id: "", rotulo: "Legendada", descricao: "textos em português, áudio original", versao: o.disco.versao, patcher: o.disco.patcher }];
+  }
+  function varAtual(o) {
+    o = o || atual(); var vs = variantesDe(o), id = varEscolhida[o.disco.nome + "|" + o.jogo.id];
+    return vs.filter(function (v) { return v.id === id; })[0] || vs.filter(function (v) { return v.id === "D"; })[0] || vs[0];
+  }
+  function cfgDe(o) { return varAtual(o).patcher; }
+  var varUrl = (new URLSearchParams(location.search).get("versao") || "").toUpperCase();
+  function mostrarVariantes() {
+    var o = atual(); if (!boxVar || !o) return;
+    var vs = variantesDe(o), v = varAtual(o);
+    if (vs.length === 1) {
+      boxVar.innerHTML = '<p class="p-var-fixa"><span class="mono muted">Versão</span> <strong>' + esc(v.rotulo) + "</strong> · " + esc(v.descricao) + "</p>";
+      return;
+    }
+    boxVar.innerHTML = '<fieldset class="p-var"><legend class="mono muted">Escolha a versão</legend>' + vs.map(function (x) {
+      return '<label class="p-var-op"><input type="radio" name="p-variante" value="' + esc(x.id) + '"' + (x === v ? " checked" : "") + '>' +
+        '<span><strong>' + esc(x.rotulo) + (x.id === "D" ? ' <span class="p-var-rec">recomendada</span>' : "") + '</strong><br><span class="muted">' + esc(x.descricao) + " · v" + esc(x.versao) + "</span></span></label>";
+    }).join("") + "</fieldset>";
+  }
+  if (boxVar) boxVar.addEventListener("change", function (ev) {
+    if (ev.target.name !== "p-variante" || estado.ocupado) return;
+    var o = atual(); varEscolhida[o.disco.nome + "|" + o.jogo.id] = ev.target.value;
+    atualizarEconomia();
+    // os arquivos do jogo já escolhidos continuam valendo: só baixa a tradução da outra versão
+    if (estado.lista) receber(estado.lista, true); else reiniciar();
+  });
   // métricas: "patcher-<etapa>/<jogo>/<disco>"
   function evento(etapa, detalhe) {
     var o = atual(), f = window.mogEvento;
     if (!f || !o) return;
-    f("patcher-" + etapa + "/" + o.jogo.id + "/" + window.mogSlug(o.disco.nome), o.jogo.titulo + " · " + o.disco.nome + " v" + o.disco.versao + (detalhe ? " · " + detalhe : ""));
+    var v = varAtual(o);
+    f("patcher-" + etapa + "/" + o.jogo.id + "/" + window.mogSlug(o.disco.nome) + (v.id ? "-" + v.id.toLowerCase() : ""), o.jogo.titulo + " · " + o.disco.nome + " v" + v.versao + (detalhe ? " · " + detalhe : ""));
   }
 
   /* ---------- etapas / mensagens ---------- */
@@ -58,7 +93,9 @@
     estado.arquivos = estado.faixas = null; btnGerar.disabled = true; fim.hidden = true; fim.innerHTML = "";
     listaFaixas([]); progresso(null); mensagem("", "");
   }
-  sel.addEventListener("change", reiniciar);
+  sel.addEventListener("change", function () { estado.lista = null; reiniciar(); mostrarVariantes(); });
+  if (varUrl) opcoes.forEach(function (o) { if (variantesDe(o).some(function (v) { return v.id === varUrl; })) varEscolhida[o.disco.nome + "|" + o.jogo.id] = varUrl; });
+  mostrarVariantes();
 
   /* ---------- versão compacta: faixas de dados 2352 → .iso 2048 (como o GDI Shrink) ----------
      Cada setor de dados do GD-ROM tem 2352 bytes: 16 de cabeçalho, 2048 de dados e 288 de
@@ -84,8 +121,8 @@
   }
   function atualizarEconomia() {
     var o = atual(); if (!o || !economia) return;
-    var plano = planoCompacto(o.disco.patcher), corte = 0;
-    o.disco.patcher.faixas.forEach(function (f) { if (plano[f.nome]) corte += (f.tamanhoFinal || f.tamanho) / 2352 * 304; });
+    var plano = planoCompacto(cfgDe(o)), corte = 0;
+    cfgDe(o).faixas.forEach(function (f) { if (plano[f.nome]) corte += (f.tamanhoFinal || f.tamanho) / 2352 * 304; });
     economia.textContent = corte ? "· cerca de " + fmt(corte) + " a menos" : "";
   }
   sel.addEventListener("change", atualizarEconomia);
@@ -156,15 +193,17 @@
   }
 
   /* ---------- identificação e conferência ---------- */
-  async function receber(lista) {
+  async function receber(lista, mesmaLista) {
     if (estado.ocupado) return;
     reiniciar();
+    if (!mesmaLista) estado.lista = null;
     estado.ocupado = true; zona.classList.add("ocupado");
     try {
       var zip = lista.length === 1 && /\.zip$/i.test(lista[0].nome);
       if (lista.length === 1 && /\.(7z|rar)$/i.test(lista[0].nome))
         throw new Error("Arquivos .7z e .rar não são abertos pelo site. Descompacte no seu computador e escolha a pasta com os arquivos do jogo.");
       if (zip) { progresso(0, "Abrindo o .zip…"); lista = await abrirZip(lista[0].blob); }
+      estado.lista = lista;
       await identificar(lista);
     } catch (e) {
       progresso(null); mensagem("erro", esc(e.message || String(e)));
@@ -175,7 +214,7 @@
   }
 
   async function identificar(lista) {
-    var cfg = atual().disco.patcher, achadas = {}, linhas = [], faltam = [], erradas = [];
+    var cfg = cfgDe(), achadas = {}, linhas = [], faltam = [], erradas = [];
     cfg.faixas.forEach(function (f) {
       var ok = lista.filter(function (a) { return a.blob.size === f.tamanho; });
       var mesmoNome = ok.filter(function (a) { return a.nome.toLowerCase() === f.nome.toLowerCase(); })[0];
@@ -192,11 +231,11 @@
       var outro = -1;
       opcoes.forEach(function (o, i) {
         if (i === +sel.value || outro >= 0) return;
-        var todos = o.disco.patcher.faixas.every(function (f) { return lista.some(function (a) { return a.blob.size === f.tamanho; }); });
+        var todos = cfgDe(o).faixas.every(function (f) { return lista.some(function (a) { return a.blob.size === f.tamanho; }); });
         if (todos) outro = i;
       });
       if (outro >= 0) {
-        sel.value = String(outro);
+        sel.value = String(outro); mostrarVariantes();
         mensagem("info", "Esses arquivos são do <strong>" + esc(opcoes[outro].jogo.titulo) + " · " + esc(opcoes[outro].disco.nome) + "</strong>. Troquei o disco no passo 1 para você.");
         return identificar(lista);
       }
@@ -229,7 +268,8 @@
     estado.faixas = achadas; estado.patches = patches;
     progresso(null);
     var trocou = msg.className.indexOf("p-msg--info") >= 0 && !msg.hidden ? msg.innerHTML + "<br>" : "";
-    mensagem("ok", trocou + "<strong>Tudo certo:</strong> " + esc(J.titulo) + " · " + esc(atual().disco.nome) + ", versão " + esc(base) + ". Agora é só gerar a versão traduzida.");
+    var vv = varAtual(), qual = variantesDe(atual()).length > 1 ? " Tradução escolhida: <strong>" + esc(vv.rotulo) + " (v" + esc(vv.versao) + ")</strong>." : "";
+    mensagem("ok", trocou + "<strong>Tudo certo:</strong> " + esc(J.titulo) + " · " + esc(atual().disco.nome) + ", versão " + esc(base) + "." + qual + " Agora é só gerar a versão traduzida.");
     btnGerar.disabled = false;
     btnGerar.focus();
     evento("reconhecido");
@@ -257,7 +297,7 @@
   /* ---------- geração ---------- */
   async function gerar() {
     if (!estado.faixas || estado.ocupado) return;
-    var cfg = atual().disco.patcher, pasta = null;
+    var cfg = cfgDe(), pasta = null;
     if (window.showDirectoryPicker) {
       try { pasta = await window.showDirectoryPicker({ id: "mog-patcher", mode: "readwrite" }); }
       catch (e) { if (e && e.name === "AbortError") return; pasta = null; }
@@ -393,7 +433,7 @@
       '<div class="stack" style="gap:.6rem"><h3>Como jogar</h3><ul class="lista-check">' +
       "<li><strong>GDEMU / MODE:</strong> copie a pasta para o cartão SD, como qualquer outro jogo.</li>" +
       "<li><strong>Emulador (Flycast, Redream):</strong> abra o arquivo <span class=\"mono\">disc.gdi</span>.</li>" +
-      "<li>Na tela de título deve aparecer <strong>Ver. " + esc(atual().disco.versao) + "</strong> no rodapé.</li></ul></div>" +
+      "<li>Na tela de título deve aparecer <strong>Ver. " + esc(varAtual().versao) + "</strong> no rodapé.</li></ul></div>" +
       '<div class="painel"><strong style="font-family:var(--f-display);font-size:var(--s-3)">Curtiu? Apoie o projeto</strong>' +
       '<p class="muted" style="font-size:var(--s-1)">A tradução é gratuita. Se quiser ajudar nas próximas, qualquer valor ajuda.</p>' +
       (A.pixChave ? window.MOGPix.bloco(A, "fim") : "") +
