@@ -1,0 +1,52 @@
+{
+  "gerado": "2026-12-04T07:29:15",
+  "jogo": "skies",
+  "disco": 1,
+  "versao": "1.0L",
+  "pastaSite": "patches/skies/disco1-v1.0L/",
+  "gdiOriginal": "Skies of Arcadia v1.002 (2000)(Sega)(US)(Disc 1 of 2).gdi",
+  "gdi": "3\n1 0 4 2352 track01.bin 0\n2 775 0 2352 track02.raw 0\n3 45000 4 2352 track03.bin 0\n",
+  "faixas": [
+    {
+      "num": 1,
+      "nome": "track01.bin",
+      "tipo": "dados",
+      "tamanho": 1470000,
+      "md5": "6ef7222110ff35b663b22388d5f3e466",
+      "tamanhoFinal": 1470000,
+      "md5Final": "fad55391c3e187f1ede13491565fcf27",
+      "mudou": true,
+      "patchTamanho": 351,
+      "patch": [
+        "track01.xdelta"
+      ]
+    },
+    {
+      "num": 2,
+      "nome": "track02.raw",
+      "tipo": "audio",
+      "tamanho": 3455088,
+      "md5": "5771f4f05f731f95bad4f182fade4626",
+      "tamanhoFinal": 3455088,
+      "md5Final": "5771f4f05f731f95bad4f182fade4626",
+      "mudou": false
+    },
+    {
+      "num": 3,
+      "nome": "track03.bin",
+      "tipo": "dados",
+      "tamanho": 1185760800,
+      "md5": "162f5b71ae0fa47bd5f18ce4708172bf",
+      "tamanhoFinal": 1185760800,
+      "md5Final": "eaf4b7a638e126f1f6d85d9c7b81c712",
+      "mudou": true,
+      "patchTamanho": 54415593,
+      "patch": [
+        "track03.xdelta.parte1",
+        "track03.xdelta.parte2",
+        "track03.xdelta.parte3"
+      ]
+    }
+  ],
+  "avisos": []
+}
