@@ -730,7 +730,6 @@ window.MOG = {
         "Widescreen: no Flycast, ative \"Widescreen\" e \"Widescreen Game Cheats\" (ou use um código de widescreen). Em 4:3, o jogo continua igual ao original.",
         "Ficaram como no original, por serem nomes próprios do jogo: personagens, navios, Blue Rogues, Valua, Nasr, Cupil, Pinta's Quest, nomes de criaturas, magias (Pyri, Sacri, Crystali etc.) e as siglas HP, MP, SP e Lv.",
         "As anotações nas ilustrações das Descobertas estão na escrita inventada do jogo e não foram traduzidas.",
-        "No golpe \"Blue Rogues\" da versão dublada, o \"kaifuku mashin\" do Hans continua em japonês, como no original.",
         "As vozes em português foram geradas com inteligência artificial (ElevenLabs) e ajustadas uma a uma para o tempo, o volume e o tom das originais. Músicas e efeitos sonoros continuam os originais."
       ],
       discos: [
