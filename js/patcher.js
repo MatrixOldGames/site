@@ -295,9 +295,14 @@
   }
 
   /* ---------- geração ---------- */
+  /* O .gdi gerado leva o nome da pasta (ex.: "Skies of Arcadia PT-BR - Disco 1 (Dublado).gdi"). */
+  function gdiDe(cfg) {
+    var n = String(cfg.pasta || "disc").replace(/[\\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+    return (n || "disc") + ".gdi";
+  }
   async function gerar() {
     if (!estado.faixas || estado.ocupado) return;
-    var cfg = cfgDe(), pasta = null;
+    var cfg = cfgDe(), pasta = null, nomeGdi = gdiDe(cfg);
     if (window.showDirectoryPicker) {
       try { pasta = await window.showDirectoryPicker({ id: "mog-patcher", mode: "readwrite" }); }
       catch (e) { if (e && e.name === "AbortError") return; pasta = null; }
@@ -312,7 +317,7 @@
     evento("inicio", modo);
     var saidaDe = function (f) { return plano[f.nome] || f.nome; };
     var linhas = cfg.faixas.map(function (f) { return { nome: saidaDe(f), estado: "fila", txt: f.patch ? "traduzir" : plano[f.nome] ? "converter" : "copiar" }; });
-    linhas.push({ nome: "disc.gdi", estado: "fila", txt: "criar" });
+    linhas.push({ nome: nomeGdi, estado: "fila", txt: "criar" });
     var marcar = function (i, e, t) { linhas[i].estado = e; linhas[i].txt = t; listaFaixas(linhas); };
     var resultados = [];
     try {
@@ -344,8 +349,8 @@
         progresso(feito / total, fmt(feito) + " de " + fmt(total));
       }
       var gdi = new Blob([(compacto ? gdiCompacto(cfg) : cfg.gdi).replace(/\n/g, "\r\n")], { type: "text/plain" });
-      if (destinoPasta) { var gh = await destinoPasta.getFileHandle("disc.gdi", { create: true }), gw = await gh.createWritable(); await gw.write(gdi); await gw.close(); }
-      else resultados.push({ nome: "disc.gdi", blob: gdi });
+      if (destinoPasta) { var gh = await destinoPasta.getFileHandle(nomeGdi, { create: true }), gw = await gh.createWritable(); await gw.write(gdi); await gw.close(); }
+      else resultados.push({ nome: nomeGdi, blob: gdi });
       marcar(linhas.length - 1, "ok", "criado");
       var pacote = null;
       if (!destinoPasta) {
@@ -431,8 +436,8 @@
       '<div class="stack" style="gap:.6rem"><span class="eyebrow">Pronto</span><h2>' + esc(J.titulo) + " em português está pronto!</h2>" + onde + "</div>" +
       '<div class="duas-col" style="gap:1.25rem">' +
       '<div class="stack" style="gap:.6rem"><h3>Como jogar</h3><ul class="lista-check">' +
-      "<li><strong>GDEMU / MODE:</strong> copie a pasta para o cartão SD, como qualquer outro jogo.</li>" +
-      "<li><strong>Emulador (Flycast, Redream):</strong> abra o arquivo <span class=\"mono\">disc.gdi</span>.</li>" +
+      "<li><strong>GDEMU / MODE:</strong> adicione a pasta pelo GDMenu Card Manager ou openMenu, como qualquer outro jogo. Se copiar à mão para uma pasta numerada do cartão SD, renomeie o <span class=\"mono\">.gdi</span> para <span class=\"mono\">disc.gdi</span>.</li>" +
+      "<li><strong>Emulador (Flycast, Redream):</strong> abra o arquivo <span class=\"mono\">" + esc(gdiDe(cfg)) + "</span>.</li>" +
       "<li>Na tela de título deve aparecer <strong>Ver. " + esc(varAtual().versao) + "</strong> no rodapé.</li></ul></div>" +
       '<div class="painel"><strong style="font-family:var(--f-display);font-size:var(--s-3)">Curtiu? Apoie o projeto</strong>' +
       '<p class="muted" style="font-size:var(--s-1)">A tradução é gratuita. Se quiser ajudar nas próximas, qualquer valor ajuda.</p>' +
