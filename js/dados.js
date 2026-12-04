@@ -678,21 +678,118 @@ window.MOG = {
       ano: 2000,
       tradutor: "MatrixHK",
       capa: "assets/jogos/skies/skies-capa.jpg",
-      resumo: "A aventura dos piratas do céu em português: história, menus, itens e batalhas. Tradução em andamento.",
+      dublado: true,     // tem dublagem em PT-BR (aparece no destaque e nos cards)
+      resumo: "Os piratas do céu em português: o Disco 1 já está traduzido e dublado, com versão legendada para quem prefere as vozes originais. O Disco 2 está em andamento.",
       chamada: "",
       base: { regiao: "USA (NTSC-U)", versao: "v1.002", formato: "GDI ou CUE/BIN (Redump), original e sem modificações", hash: "" },
       itch: "",
       ferramenta: { nome: "Universal Dreamcast Patcher", url: "https://github.com/DerekPascarella/UniversalDreamcastPatcher" },
       guia: { nome: "guia de patches do ConsoleMods", url: "https://consolemods.org/wiki/Dreamcast:Applying_ROM_Patches" },
-      compativel: "Dreamcast com GDEMU, MODE ou USB-GDROM, e emuladores como Flycast e Redream.",
+      compativel: "Dreamcast com GDEMU, MODE ou USB-GDROM (inclusive TV de tubo via SCART), e emuladores como Flycast e Redream.",
+      jornada: {
+        titulo: "O caminho até aqui",
+        intro: "Em 17 dias, da primeira análise do disco ao último teste no Dreamcast, os céus de Arcadia aprenderam a falar português. Cada fala da história, cada item do baú, cada descoberta do diário e cada placa de navio inimigo agora estão no nosso idioma. E dessa vez os piratas também ganharam voz: Vyse, Aika, Fina e toda a tripulação falam português, nas batalhas, nos golpes especiais e nas cenas da história.",
+        numeros: [
+          ["130 mil", "palavras traduzidas"],
+          ["12 mil", "falas da história, em 171 mapas"],
+          ["2 mil", "textos de menus, itens, magias, navios e descobertas"],
+          ["166", "falas dubladas em português"],
+          ["32", "personagens com voz em português"],
+          ["479", "sons do jogo trocados pela versão dublada"],
+          ["120", "arquivos de imagem refeitos: menus, telas, cartões, plaquinhas de navio e nomes de inimigos"],
+          ["506", "arquivos do jogo alterados"],
+          ["16:9", "widescreen: efeitos, título e menus de ponta a ponta"],
+          ["17", "dias, da análise do disco à versão 1.0"]
+        ],
+        nota: "Duas versões para escolher: 1.0D, dublada em português, e 1.0L, legendada com as vozes originais.",
+        texto: [
+          "Feito por fã, para fãs. Que os ventos de Arcadia estejam a seu favor!"
+        ]
+      },
+      // seção "widescreen" da página: galeria 16:9 (as capturas chegam depois)
+      widescreen: { prints: [] },
+      traduzido: {
+        "Disco 1": [
+          "História completa: todas as falas das cenas, dos personagens, moradores, lojas, guildas e tavernas",
+          "Menus: itens, magias, golpes especiais, equipamento, diário, tripulação, navio, opções, salvar/carregar e VMU",
+          "Itens: nomes e descrições de armas, armaduras, acessórios, itens, itens-chave e peças de navio",
+          "Magias, golpes especiais e suas descrições",
+          "Descobertas: nomes, descrições e dicas",
+          "Mensagens de batalha e de batalha naval, títulos do Vyse e nomes dos lugares",
+          "Telas com texto desenhado: título, aviso de saúde, texto da abertura, comandos de batalha, status, \"SUBIU NÍVEL!\", \"FIM DE JOGO\", regiões do mapa-múndi, nomes dos inimigos, plaquinhas dos navios inimigos e cartões de apresentação dos almirantes e dos navios",
+          "Área online do jogo (Internet Viewer)",
+          "Dublagem (versão 1.0D): vozes de batalha do grupo, golpes especiais e golpe em grupo, batalhas de navio, falas das cenas da história e os chefes",
+          "VMU com o selo PT-BR no ícone e na tela do controle, acentuação completa e capa do disco para o GDEMU"
+        ]
+      },
+      observacoes: [
+        "Duas versões: a 1.0D (dublada, recomendada) tem vozes e textos em português; a 1.0L (legendada) tem os textos em português e as vozes originais em inglês. O número da versão aparece na tela de título.",
+        "Aplique sempre sobre a imagem ORIGINAL do Disco 1. Aplicar sobre uma imagem já modificada pode dar erro ou travar o jogo.",
+        "O Disco 2 terá o seu próprio patch, que será lançado em breve.",
+        "Correções para o console: com cabo RGB/SCART, o jogo passa a usar o sinal de TV (15 kHz), que funciona em TV de tubo. No GDEMU, foi corrigido o travamento na abertura que acontecia em algumas versões (o jogo agora lê o disco como se fosse um leitor de 8x).",
+        "Widescreen: no Flycast, ative \"Widescreen\" e \"Widescreen Game Cheats\" (ou use um código de widescreen). Em 4:3, o jogo continua igual ao original.",
+        "Ficaram como no original, por serem nomes próprios do jogo: personagens, navios, Blue Rogues, Valua, Nasr, Cupil, Pinta's Quest, nomes de criaturas, magias (Pyri, Sacri, Crystali etc.) e as siglas HP, MP, SP e Lv.",
+        "As anotações nas ilustrações das Descobertas estão na escrita inventada do jogo e não foram traduzidas.",
+        "No golpe \"Blue Rogues\" da versão dublada, o \"kaifuku mashin\" do Hans continua em japonês, como no original.",
+        "As vozes em português foram geradas com inteligência artificial (ElevenLabs) e ajustadas uma a uma para o tempo, o volume e o tom das originais. Músicas e efeitos sonoros continuam os originais."
+      ],
       discos: [
-        { nome: "Disco 1", versao: "", etapas: { menus: "andamento", dialogos: "pendente", testes: "pendente" }, download: "", espelho: "" },
-        { nome: "Disco 2", versao: "", etapas: { menus: "pendente", dialogos: "pendente", testes: "pendente" }, download: "", espelho: "" }
+        // Com "variantes", o patcher deixa escolher (D = dublada, padrão; L = legendada). "download" e "patcher" do disco = versão padrão.
+        {
+          nome: "Disco 1", versao: "1.0",
+          etapas: { menus: "ok", dialogos: "ok", testes: "ok" },
+          download: "https://github.com/MatrixOldGames/traducoes/releases/download/skiesofarcadia_v1.0/Skies_of_Arcadia_Disco1_PTBR_1.0D.dcp",
+          espelho: "",
+          patcher: {
+            pasta: "Skies of Arcadia PT-BR - Disco 1 (Dublado)",
+            gdi: "3\n1 0 4 2352 track01.bin 0\n2 775 0 2352 track02.raw 0\n3 45000 4 2352 track03.bin 0\n",
+            faixas: [
+              { nome: "track01.bin", tamanho: 1470000, md5: "6ef7222110ff35b663b22388d5f3e466", patch: "patches/skies/disco1-v1.0D/track01.xdelta", tamanhoFinal: 1470000 },
+              { nome: "track02.raw", tamanho: 3455088 },
+              { nome: "track03.bin", tamanho: 1185760800, patch: ["patches/skies/disco1-v1.0D/track03.xdelta.parte1", "patches/skies/disco1-v1.0D/track03.xdelta.parte2", "patches/skies/disco1-v1.0D/track03.xdelta.parte3", "patches/skies/disco1-v1.0D/track03.xdelta.parte4"], tamanhoFinal: 1185760800 }
+            ]
+          },
+          variantes: [
+            {
+              id: "D", rotulo: "Dublada", descricao: "vozes e legendas em português", versao: "1.0D",
+              download: "https://github.com/MatrixOldGames/traducoes/releases/download/skiesofarcadia_v1.0/Skies_of_Arcadia_Disco1_PTBR_1.0D.dcp",
+              patcher: {
+                pasta: "Skies of Arcadia PT-BR - Disco 1 (Dublado)",
+                gdi: "3\n1 0 4 2352 track01.bin 0\n2 775 0 2352 track02.raw 0\n3 45000 4 2352 track03.bin 0\n",
+                faixas: [
+                  { nome: "track01.bin", tamanho: 1470000, md5: "6ef7222110ff35b663b22388d5f3e466", patch: "patches/skies/disco1-v1.0D/track01.xdelta", tamanhoFinal: 1470000 },
+                  { nome: "track02.raw", tamanho: 3455088 },
+                  { nome: "track03.bin", tamanho: 1185760800, patch: ["patches/skies/disco1-v1.0D/track03.xdelta.parte1", "patches/skies/disco1-v1.0D/track03.xdelta.parte2", "patches/skies/disco1-v1.0D/track03.xdelta.parte3", "patches/skies/disco1-v1.0D/track03.xdelta.parte4"], tamanhoFinal: 1185760800 }
+                ]
+              }
+            },
+            {
+              id: "L", rotulo: "Legendada", descricao: "textos em português, vozes originais em inglês", versao: "1.0L",
+              download: "https://github.com/MatrixOldGames/traducoes/releases/download/skiesofarcadia_v1.0/Skies_of_Arcadia_Disco1_PTBR_1.0L.dcp",
+              patcher: {
+                pasta: "Skies of Arcadia PT-BR - Disco 1 (Legendado)",
+                gdi: "3\n1 0 4 2352 track01.bin 0\n2 775 0 2352 track02.raw 0\n3 45000 4 2352 track03.bin 0\n",
+                faixas: [
+                  { nome: "track01.bin", tamanho: 1470000, md5: "6ef7222110ff35b663b22388d5f3e466", patch: "patches/skies/disco1-v1.0L/track01.xdelta", tamanhoFinal: 1470000 },
+                  { nome: "track02.raw", tamanho: 3455088 },
+                  { nome: "track03.bin", tamanho: 1185760800, patch: ["patches/skies/disco1-v1.0L/track03.xdelta.parte1", "patches/skies/disco1-v1.0L/track03.xdelta.parte2", "patches/skies/disco1-v1.0L/track03.xdelta.parte3"], tamanhoFinal: 1185760800 }
+                ]
+              }
+            }
+          ]
+        },
+        { nome: "Disco 2", versao: "", etapas: { menus: "ok", dialogos: "ok", testes: "andamento" }, download: "", espelho: "" }
       ],
       prints: [],
-      changelog: []
+      changelog: [
+        { versao: "1.0D / 1.0L", data: "04/12/2026", notas: [
+          "Disco 1 completo: história, menus, itens, magias, golpes especiais, descobertas, batalhas, telas com texto desenhado e a área online",
+          "Duas versões: 1.0D, dublada em português (166 falas, 32 personagens), e 1.0L, legendada com as vozes originais",
+          "Widescreen (16:9): escurecimentos, clarões, transições, explosões, fundo do título, texto da abertura, tela de resultado, menu do acampamento e tela de salvar ocupam a tela inteira",
+          "Correções para o console: sinal de TV (15 kHz) para cabo RGB/SCART e leitura a 8x para evitar o travamento na abertura em algumas versões do GDEMU",
+          "VMU com o selo PT-BR e capa do Disco 1 para o GDEMU"
+        ] }
+      ]
     }
-
-
   ]
 };
