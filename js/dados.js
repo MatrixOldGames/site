@@ -32,6 +32,8 @@ window.MOG = {
     { nome: "Davi Damasceno Vieira Rosa" },
     { nome: "Gilvan Nunes da Mota" },
     { nome: "Gustavo de Abreu Pinheiro" },
+    { nome: "Gustavo Henrique Teixeira" },
+    { nome: "João Mansano Fernandes Neto" },
     { nome: "Jorge Antonio Moreira Pereira" },
     { nome: "Marcelo Donato Moza" },
     { nome: "Marcelo Pereira da Silva" },
