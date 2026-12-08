@@ -46,7 +46,8 @@ window.MOG = {
     { nome: "Wellinton Martins Correia" },
     { nome: "Wesley G Holanda" },
     { nome: "William da Silva Sampaio" },
-    { nome: "William de Oliveira Laurindo" }
+    { nome: "William de Oliveira Laurindo" },
+    { nome: "William Moreno da Silva" }
   ],
 
   traducoes: [
